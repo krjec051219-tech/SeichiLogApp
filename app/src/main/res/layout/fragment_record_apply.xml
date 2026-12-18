@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:background="#F8FAFC" android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout android:background="#FFFFFF" android:gravity="center_vertical" android:layout_height="56dp" android:layout_width="match_parent" android:orientation="horizontal" android:paddingHorizontal="8dp">
+
+        <ImageButton android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="뒤로가기" android:id="@+id/btnBackRecord" android:layout_height="48dp" android:layout_width="48dp" android:src="@drawable/ic_arrow_back" app:tint="#0F172A"/>
+
+        <TextView android:id="@+id/tvRecordFormTitle" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:text="순례 방문 기록 작성" android:textColor="#0F172A" android:textSize="18sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <ScrollView android:layout_height="0dp" android:layout_weight="1" android:layout_width="match_parent" android:padding="16dp">
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="1dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="16dp">
+
+                    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="대상 성지" android:textColor="#64748B" android:textSize="12sp"/>
+
+                    <TextView android:id="@+id/tvTargetSpotName" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:text="장소명" android:textColor="#0F172A" android:textSize="17sp" android:textStyle="bold"/>
+
+                    <TextView android:id="@+id/tvTargetAnime" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="작품명" android:textColor="#2563EB" android:textSize="13sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_width="wrap_content" android:text="방문 일자" android:textColor="#334155" android:textSize="14sp" android:textStyle="bold"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickDate"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical|start"
+                android:text="2026-12-18"
+                android:textColor="#0F172A"
+                android:textSize="15sp"
+                app:cornerRadius="10dp" />
+
+            <TextView android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_width="wrap_content" android:text="순례 만족도" android:textColor="#334155" android:textSize="14sp" android:textStyle="bold"/>
+
+            <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_width="match_parent" android:orientation="horizontal">
+
+                <RatingBar android:id="@+id/ratingBar" android:layout_height="wrap_content" android:layout_width="wrap_content" android:numStars="5" android:progressTint="#F59E0B" android:rating="5" android:stepSize="1"/>
+
+                <TextView android:id="@+id/tvRatingValue" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_width="wrap_content" android:text="5점" android:textColor="#334155" android:textSize="15sp" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <TextView android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_width="wrap_content" android:text="한줄 소감 메모" android:textColor="#334155" android:textSize="14sp" android:textStyle="bold"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilMemo"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:boxBackgroundColor="#FFFFFF">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMemo"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:gravity="top|start"
+                    android:hint="현장 분위기나 방문 팁을 적어 주세요"
+                    android:inputType="textMultiLine"
+                    android:maxLength="300"
+                    android:textColor="#0F172A" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:background="#FFFFFF" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal" android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelRecord"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="취소"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveRecord"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="기록 저장"
+            android:textStyle="bold"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+
+</LinearLayout>

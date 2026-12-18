@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/spotListFragment">
+
+    <fragment
+        android:id="@+id/spotListFragment"
+        android:name="com.example.seichilogapp.ui.list.SpotListFragment"
+        android:label="성지 탐색">
+        <action
+            android:id="@+id/action_spotList_to_spotDetail"
+            app:destination="@id/spotDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/spotDetailFragment"
+        android:name="com.example.seichilogapp.ui.detail.SpotDetailFragment"
+        android:label="성지 상세">
+        <action
+            android:id="@+id/action_spotDetail_to_recordApply"
+            app:destination="@id/recordApplyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/recordApplyFragment"
+        android:name="com.example.seichilogapp.ui.record.RecordApplyFragment"
+        android:label="방문 기록 작성">
+        <action
+            android:id="@+id/action_recordApply_to_myPilgrimage"
+            app:destination="@id/myPilgrimageFragment"
+            app:popUpTo="@id/spotListFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/myPilgrimageFragment"
+        android:name="com.example.seichilogapp.ui.journal.MyPilgrimageFragment"
+        android:label="내 순례 수첩">
+        <action
+            android:id="@+id/action_myPilgrimage_to_recordApply"
+            app:destination="@id/recordApplyFragment" />
+        <action
+            android:id="@+id/action_myPilgrimage_to_spotDetail"
+            app:destination="@id/spotDetailFragment" />
+    </fragment>
+</navigation>
